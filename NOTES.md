@@ -14,4 +14,5 @@
     Some(result)
   
 }
-```And I don't think like that. When I start writing this function, that takes me at least 10 minutes. I go to the documentation and know. In the end, I have to go to AI. Now I know that in Rust, we have to write unbreakable code, so we have to handle all the cases: optional fields, although not in depth, only for writing this function. Now I get the idea of why Rust is its real power. What is Rust's real power? 
+```
+>And I don't think like that. When I start writing this function, that takes 10 minutes to complete. I read the error, and the error is saying, "add sum and none, return sum and none." But I didn't understand, actually, what those things. In the end, I have to go to AI. Now I know that in Rust, we have to write unbreakable code, so we have to handle all the cases: optional fields, although not in depth, only for writing this function. Now I get the idea of why Rust is its real power. What is Rust's real power? 
