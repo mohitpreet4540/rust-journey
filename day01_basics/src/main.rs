@@ -1,6 +1,7 @@
 fn is_even(n: i32) -> bool {
     n % 2 == 0
 }
+
 fn max_of_three(a: i32, b: i32, c: i32) -> i32 {
     if a >= b && a >= c {
         a
@@ -11,10 +12,19 @@ fn max_of_three(a: i32, b: i32, c: i32) -> i32 {
     }
 }
 
+fn multiplication_table(n: i32) {
+    for i in 1..=10 {
+        // println!("{} X {} = {}", n, i, n * i);  //Now I know Rust also supports that we can put simple variables inside the curly braces. 
+        println!("{n} X {i} = {}" , n * i);
+    }
+}
+
+
 fn main() {
     // println!("Hello, world!");
     let n: i32 = 11;
-    println!("{}", is_even(n));
+    println!("{}", is_even(&n));
     let (a, b, c) = (3, 4, 5);
     println!("{}", max_of_three(a, b, c));
+    multiplication_table(n);
 }
