@@ -1,3 +1,5 @@
+
+
 fn is_even(n: i32) -> bool {
     n % 2 == 0
 }
@@ -18,12 +20,24 @@ fn multiplication_table(n: i32) {
         println!("{n} X {i} = {}" , n * i);
     }
 }
+fn factorial(n: u32) -> Option<u64>{
+    let mut result: u64 = 1;
+    for i  in 1..=n{
+        match result.checked_mul(i as u64) {
+        Some(v) => result = v,
+        None => return None,       
+        }
+    }
+    Some(result)
+  
+}
+
 
 
 fn main() {
     // println!("Hello, world!");
     let n: i32 = 11;
-    println!("{}", is_even(&n));
+    println!("{}", is_even(n));
     let (a, b, c) = (3, 4, 5);
     println!("{}", max_of_three(a, b, c));
     multiplication_table(n);
