@@ -1,18 +1,26 @@
-# Notes: what confused me
-- Today is my first day, so I learned some basics of Rust, like no implicit type conversion is not allowed in Rust. <br>
-   ```let (a, b, c) = (3, 4, 5);``` <br>
-- And this trick to create multiple variables 
- ```
- fn factorial(n: u32) -> Option<u64>{
+# Notes: What Confused Me (Day 1)
+
+- **No implicit type conversion:** Rust won't automatically convert types (like `u32` to `u64`). You have to be explicit with `as u64`.
+- **Tuple destructuring (creating multiple variables at once):**
+  ```rust
+  let (a, b, c) = (3, 4, 5);
+  
+### Handling overflow safely with Option and match:
+
+```rust
+fn factorial(n: u32) -> Option<u64> {
     let mut result: u64 = 1;
-    for i  in 1..=n{
+    for i in 1..=n {
         match result.checked_mul(i as u64) {
-        Some(v) => result = v,
-        None => return None,       
+            Some(v) => result = v,
+            None => return None,
         }
     }
     Some(result)
-  
 }
 ```
->And I don't think like that. When I start writing this function, that takes 10 minutes to complete. I read the error, and the error is saying, "add sum and none, return sum and none." But I didn't understand, actually, what those things. In the end, I have to go to AI. Now I know that in Rust, we have to write unbreakable code, so we have to handle all the cases: optional fields, although not in depth, only for writing this function. Now I get the idea of why Rust is its real power. What is Rust's real power? 
+When I started writing this function, it took 10 minutes to complete. The compiler kept telling me to wrap values in Some(...) and None, and I didn't understand what those actually were until I looked them up. Now I get Rust's real power: it forces you to handle every edge case up front so you write unbreakable code.
+
+
+
+
