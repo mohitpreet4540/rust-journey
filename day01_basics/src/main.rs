@@ -31,14 +31,24 @@ fn factorial(n: u32) -> Option<u64>{
     Some(result)
   
 }
-
-
+fn largest() -> u32 {
+    let mut n = 1;
+    while factorial(n).is_some() {
+        n += 1;
+    }
+    n - 1
+}
 
 fn main() {
     // println!("Hello, world!");
-    let n: i32 = 11;
-    println!("{}", is_even(n));
-    let (a, b, c) = (3, 4, 5);
-    println!("{}", max_of_three(a, b, c));
-    multiplication_table(n);
+    // let n: i32 = 11;
+    // println!("{}", is_even(n));
+    // let (a, b, c) = (3, 4, 5);
+    // println!("{}", max_of_three(a, b, c));
+    // multiplication_table(n);
+    println!("{:?}", factorial(5));   // Some(120)
+    println!("{:?}", factorial(0));   // Some(1)
+    println!("{:?}", factorial(100)); // None
+    println!("{:?}", largest())
+
 }
